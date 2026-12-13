@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FairFare Cameroon — Zero-Friction AI Commuter &amp; Student Fare Shield</title>
+    <style>
+      :root {
+        --bg: #020617;
+        --panel: #0f172a;
+        --panel-2: #091122;
+        --border: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --emerald: #34d399;
+        --emerald-strong: #10b981;
+        --amber: #fbbf24;
+        --rose: #fb7185;
+        --sky: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+      }
+      .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(2, 6, 23, 0.92); backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .logo {
+        width: 40px; height: 40px; border-radius: 12px;
+        background: linear-gradient(135deg, #34d399, #0d9488);
+        color: #020617; display: grid; place-items: center; font-weight: 900; font-size: 18px;
+      }
+      h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      h1 span { color: var(--emerald); }
+      h2 { margin: 0; font-size: 15px; font-weight: 700; }
+      .sub { font-size: 12px; color: var(--muted); }
+      .pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+        border: 1px solid var(--border); background: var(--panel);
+      }
+      .pill-emerald { border-color: rgba(52, 211, 153, 0.4); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
+      .pill-amber { border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.12); color: #fde68a; }
+      .pill-rose { border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.12); color: #fda4af; }
+      .pill-sky { border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); color: #bae6fd; }
+      .city-tabs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; }
+      .city-btn {
+        border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+        padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 8px; transition: 0.15s;
+      }
+      .city-btn.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.15); color: #fff; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+      .card {
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 16px; padding: 18px; margin-bottom: 18px;
+      }
+      .hero-ai {
+        border-color: rgba(52, 211, 153, 0.3);
+        background: linear-gradient(135deg, #0f172a, #06281e 140%);
+      }
+      .input-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      input, select {
+        background: #020617; color: #fff; border: 1px solid #334155;
+        border-radius: 12px; padding: 10px 12px; font-size: 13px; width: 100%;
+      }
+      input:focus, select:focus { outline: none; border-color: var(--emerald); }
+      .btn {
+        border: none; border-radius: 12px; padding: 10px 16px;
+        font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.15s;
+      }
+      .btn-primary { background: var(--emerald-strong); color: #020617; }
+      .btn-primary:hover { background: var(--emerald); }
+      .btn-outline { background: #020617; color: var(--text); border: 1px solid #334155; }
+      .btn-outline:hover { border-color: var(--emerald); }
+      .samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+      .sample-chip {
+        background: rgba(2, 6, 23, 0.75); border: 1px solid var(--border); color: #cbd5e1;
+        border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; text-align: left;
+      }
+      .sample-chip:hover { border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; }
+      .grid-main { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      @media (min-width: 960px) { .grid-main { grid-template-columns: 5fr 7fr; } }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+      .seg-group { display: grid; gap: 6px; margin-top: 6px; }
+      .seg-3 { grid-template-columns: repeat(3, 1fr); }
+      .seg-2 { grid-template-columns: repeat(2, 1fr); }
+      .seg-btn {
+        border: 1px solid var(--border); background: #020617; color: var(--muted);
+        border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+      }
+      .seg-btn.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #a7f3d0; }
+      .seg-btn.active-sky { border-color: var(--sky); background: rgba(56, 189, 248, 0.16); color: #bae6fd; }
+      .seg-btn.active-amber { border-color: var(--amber); background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+      label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-top: 12px; }
+      .bracket-box {
+        background: #020617; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      }
+      .bracket-target {
+        border: 2px solid rgba(52, 211, 153, 0.75);
+        background: rgba(16, 185, 129, 0.1);
+      }
+      .big-num { font-size: 26px; font-weight: 900; margin-top: 4px; color: #fff; }
+      .banner-surge {
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(249, 115, 22, 0.1));
+        border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px;
+      }
+      .gauge-track { height: 10px; border-radius: 999px; background: #020617; overflow: hidden; margin-top: 8px; }
+      .gauge-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+      .feed-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+      .feed-item {
+        background: #020617; border: 1px solid var(--border); border-radius: 12px;
+        padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px;
+      }
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(4px);
+        display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal-card {
+        width: 100%; max-width: 520px; background: #020617; border: 2px solid var(--emerald);
+        border-radius: 22px; padding: 22px; box-shadow: 0 25px 60px rgba(16, 185, 129, 0.25);
+      }
+      .street-fare {
+        background: var(--emerald); color: #020617; border-radius: 16px; padding: 16px; margin-top: 12px;
+      }
+      .street-line {
+        background: #ffffff; color: #020617; border-radius: 14px; padding: 14px;
+        font-size: 17px; font-weight: 800; margin-top: 8px;
+      }
+      .msg-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12px; border: 1px solid var(--border); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="row">
+          <div class="brand">
+            <div class="logo">FF</div>
+            <div>
+              <h1>FairFare <span>Cameroon</span></h1>
+              <div class="sub">Zero-Friction AI Commuter &amp; Student Fare Shield · No Login Required</div>
+            </div>
+          </div>
+          <div class="row" style="gap: 8px">
+            <span id="fuel-pill" class="pill">CSPH Super: 840 FCFA</span>
+            <span id="ai-pill" class="pill pill-sky">Smart Offline Engine</span>
+          </div>
+        </div>
+        <div id="city-tabs" class="city-tabs"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Ask FairFare AI Bar -->
+      <section class="card hero-ai">
+        <h2>Ask FairFare AI (English or Cameroonian Pidgin)</h2>
+        <div class="sub">Type messy real-world taxi situations — instant corridor matching, surge check, and driver quote verdict.</div>
+        <form id="ask-form" class="input-row">
+          <input id="ask-input" style="flex: 1 1 320px" placeholder='e.g. "I dey Mile 4 with two big boxes going Bambili at 8 PM and rain dey fall, driver say 1500"' />
+          <button type="submit" class="btn btn-primary">Check Fare</button>
+        </form>
+        <div class="samples">
+          <span class="sub" style="font-weight: 700">Try live:</span>
+          <button type="button" class="sample-chip" data-q="I dey Mile 4 with two big boxes going Bambili at 8 PM and rain dey fall, driver say 1500">"I dey Mile 4 with two big boxes going Bambili at 8 PM and rain dey fall, driver say 1500"</button>
+          <button type="button" class="sample-chip" data-q="Mile 17 to UB junction right now during graduation">"Mile 17 to UB junction right now during graduation"</button>
+          <button type="button" class="sample-chip" data-q="Ndokotti to Logbessou campus 2, taxi wants to stop at PK8">"Ndokotti to Logbessou campus 2, taxi wants to stop at PK8"</button>
+        </div>
+        <div id="parsed-banner" class="msg-box pill-emerald" style="display: none"></div>
+      </section>
+
+      <!-- Estimator + Brackets -->
+      <div class="grid-main">
+        <section class="card">
+          <h2>Quick 3-Tap Fare Estimator</h2>
+          <label for="corridor-select">Student &amp; Commuter Corridor</label>
+          <select id="corridor-select"></select>
+
+          <label>Ride Type</label>
+          <div class="seg-group seg-3" id="ride-group">
+            <button type="button" class="seg-btn active" data-val="shared_taxi">Shared Taxi</button>
+            <button type="button" class="seg-btn" data-val="private_drop">Private Drop</button>
+            <button type="button" class="seg-btn" data-val="moto_bike">Okada / Bike</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Time of Day</label>
+              <div class="seg-group seg-3" id="time-group">
+                <button type="button" class="seg-btn active" data-val="day">Day</button>
+                <button type="button" class="seg-btn" data-val="rush_hour">Rush</button>
+                <button type="button" class="seg-btn" data-val="night">Night</button>
+              </div>
+            </div>
+            <div>
+              <label>Weather</label>
+              <div class="seg-group seg-2" id="weather-group">
+                <button type="button" class="seg-btn active-sky" data-val="clear">Clear</button>
+                <button type="button" class="seg-btn" data-val="rain">Rain</button>
+              </div>
+            </div>
+          </div>
+
+          <label>Luggage / Load</label>
+          <div class="seg-group seg-3" id="luggage-group">
+            <button type="button" class="seg-btn active" data-val="none">No Bag</button>
+            <button type="button" class="seg-btn" data-val="medium">Medium Bag</button>
+            <button type="button" class="seg-btn" data-val="heavy">Heavy Box</button>
+          </div>
+
+          <label for="quote-input">Driver Quoted Me (Optional FCFA)</label>
+          <div class="input-row" style="margin-top: 6px">
+            <input id="quote-input" type="number" step="50" min="50" placeholder="e.g. 1500" style="flex: 1" />
+            <button type="button" id="clear-quote" class="btn btn-outline">Clear</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div id="event-banner" class="banner-surge" style="display: none"></div>
+          <div class="row">
+            <div>
+              <div id="route-subtitle" class="sub" style="text-transform: uppercase; font-weight: 700"></div>
+              <h2>Fair FCFA Fare Brackets</h2>
+            </div>
+            <button type="button" id="open-street-btn" class="btn btn-primary">Show Driver / Street Card</button>
+          </div>
+
+          <div class="grid-3" style="margin-top: 14px">
+            <div class="bracket-box">
+              <div class="sub">LOW / OFF-PEAK</div>
+              <div id="b-low" class="big-num">—</div>
+              <div class="sub">Quiet traffic &amp; direct boarding</div>
+            </div>
+            <div class="bracket-box bracket-target">
+              <div class="sub" style="color: #6ee7b7; font-weight: 800">STANDARD FAIR BRACKET</div>
+              <div id="b-std" class="big-num" style="font-size: 24px">—</div>
+              <div id="b-mid" class="sub" style="color: #a7f3d0">Fair midpoint: —</div>
+            </div>
+            <div class="bracket-box" style="border-color: rgba(251, 191, 36, 0.35)">
+              <div class="sub" style="color: #fde68a">PEAK / SURGE CEILING</div>
+              <div id="b-peak" class="big-num" style="color: #fde68a">—</div>
+              <div class="sub">Max reasonable rain/event surge</div>
+            </div>
+          </div>
+
+          <div id="quote-gauge" class="msg-box" style="display: none; margin-top: 14px"></div>
+          <div id="split-warning" class="msg-box" style="display: none; margin-top: 14px; border-color: rgba(251, 191, 36, 0.35)"></div>
+          <div id="factors-grid" class="grid-2" style="margin-top: 14px"></div>
+        </section>
+      </div>
+
+      <!-- Community Report + City Transparency -->
+      <div class="grid-main">
+        <section class="card">
+          <div class="row">
+            <h2 id="report-title">1-Tap Commuter Report</h2>
+            <span class="pill pill-emerald">0.5x–3.0x Outlier Shield</span>
+          </div>
+          <form id="report-form">
+            <label for="rep-corridor">Corridor Taken</label>
+            <select id="rep-corridor"></select>
+            <div class="grid-2">
+              <div>
+                <label for="rep-ride">Ride Type</label>
+                <select id="rep-ride">
+                  <option value="shared_taxi">Shared Taxi</option>
+                  <option value="private_drop">Private Drop</option>
+                  <option value="moto_bike">Okada / Bike</option>
+                </select>
+              </div>
+              <div>
+                <label for="rep-amount">Amount Paid (FCFA)</label>
+                <input id="rep-amount" type="number" min="50" step="50" required placeholder="e.g. 500" />
+              </div>
+            </div>
+            <div class="input-row">
+              <button type="button" id="rep-luggage" class="seg-btn">+ Had Luggage</button>
+              <button type="button" id="rep-event" class="seg-btn">+ Event / Rain Surge</button>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px">
+              Submit Anonymous Fare
+            </button>
+          </form>
+          <div id="report-msg" class="msg-box" style="display: none"></div>
+
+          <label style="margin-top: 16px">Live Street Pulse</label>
+          <div class="grid-2" style="margin-top: 6px">
+            <button type="button" id="pulse-fuel" class="btn btn-outline" style="border-color: rgba(251, 191, 36, 0.4); color: #fde68a">
+              Flag Fuel Queue Today
+            </button>
+            <button type="button" id="pulse-event" class="btn btn-outline" style="border-color: rgba(56, 189, 248, 0.4); color: #bae6fd">
+              Flag Graduation / Traffic
+            </button>
+          </div>
+          <div id="pulse-msg" class="sub" style="margin-top: 8px"></div>
+        </section>
+
+        <section class="card">
+          <div class="row">
+            <h2>City Fare Transparency Dashboard</h2>
+            <span class="sub">Avg Paid vs. Baseline</span>
+          </div>
+          <div id="city-stats-grid" class="grid-4" style="margin-top: 12px"></div>
+          <label style="margin-top: 16px">Recent Verified Student &amp; Commuter Reports</label>
+          <div id="reports-feed" class="feed-list"></div>
+        </section>
+      </div>
+
+      <!-- Responsible AI Footer -->
+      <footer class="card">
+        <div class="grid-3" style="font-size: 12px; color: var(--muted)">
+          <div><strong style="color: #fff">Advisory Guidance:</strong> Brackets reflect CSPH fuel rates (Super 840 / Gasoil 828 FCFA) &amp; commuter data, not binding municipal tariffs.</div>
+          <div><strong style="color: #fff">Outlier Shield (0.5x–3.0x):</strong> Automated bounds block spam or price manipulation submissions before saving to SQLite.</div>
+          <div><strong style="color: #fff">Zero-Login Privacy:</strong> No accounts, names, phone numbers, or GPS tracking — only an anonymous browser UUID for rate limiting.</div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Street Check Modal -->
+    <div id="street-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="row">
+          <span class="pill pill-emerald">FAIRFARE STREET CHECK CARD</span>
+          <button type="button" id="close-street-btn" class="btn btn-outline">Close</button>
+        </div>
+        <div id="street-route" style="margin-top: 12px; font-weight: 800; font-size: 18px"></div>
+        <div class="street-fare">
+          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase">Standard Fair Bracket</div>
+          <div id="street-range" style="font-size: 32px; font-weight: 900; margin-top: 2px"></div>
+          <div id="street-peak" style="font-size: 12px; font-weight: 700; margin-top: 4px"></div>
+        </div>
+        <div class="row" style="margin-top: 14px">
+          <span class="sub" style="font-weight: 700">SAY OR SHOW DRIVER</span>
+          <div class="row" style="gap: 6px" id="lang-tabs">
+            <button type="button" class="seg-btn active" data-lang="pidgin">Pidgin</button>
+            <button type="button" class="seg-btn" data-lang="en">English</button>
+            <button type="button" class="seg-btn" data-lang="fr">Français</button>
+          </div>
+        </div>
+        <div id="street-line" class="street-line"></div>
+      </div>
+    </div>
+
+    <script>
+      const SESSION_KEY = 'fairfare_anon_session_v1';
+      const CACHE_KEY = 'fairfare_bootstrap_cache_v1';
+      function getSessionToken() {
+        let t = localStorage.getItem(SESSION_KEY);
+        if (!t) {
+          t = (crypto.randomUUID ? crypto.randomUUID() : 'ff-' + Date.now());
+          localStorage.setItem(SESSION_KEY, t);
+        }
+        return t;
+      }
+
+      const state = {
+        bootstrap: null,
+        city: 'Bamenda',
+        params: { corridorId: null, rideType: 'shared_taxi', timeOfDay: 'day', weather: 'clear', luggage: 'none', quotedPriceFcfa: '' },
+        estimate: null,
+        repLuggage: false,
+        repEvent: false,
+        streetLang: 'pidgin'
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      async function apiFetch(url, opts = {}) {
+        const res = await fetch(url, {
+          headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+          ...opts
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err = new Error(data.error || 'Request failed');
+          err.payload = data;
+          throw err;
+        }
+        return data;
+      }
+
+      function renderCityTabs() {
+        const tabs = el('city-tabs');
+        tabs.innerHTML = '';
+        for (const city of state.bootstrap.cities) {
+          const fs = state.bootstrap.fuelStatuses.find((f) => f.city === city);
+          const warn = fs && (fs.supply_status !== 'Normal' || fs.road_condition !== 'Normal');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'city-btn' + (city === state.city ? ' active' : '');
+          btn.innerHTML = `<span>${city}</span>${warn ? '<span class="dot"></span>' : ''}`;
+          btn.onclick = () => selectCity(city);
+          tabs.appendChild(btn);
+        }
+        const curr = state.bootstrap.fuelStatuses.find((f) => f.city === state.city);
+        if (curr) {
+          el('fuel-pill').textContent = `CSPH Super: ${curr.super_fcfa} FCFA · ${curr.supply_status}`;
+        }
+        el('ai-pill').textContent = state.bootstrap.aiAvailable ? 'Gemini Live AI' : 'Smart Offline Engine';
+      }
+
+      function populateCorridors() {
+        const list = state.bootstrap.corridors.filter((c) => c.city === state.city);
+        const sel = el('corridor-select');
+        const repSel = el('rep-corridor');
+        sel.innerHTML = '';
+        repSel.innerHTML = '';
+        for (const c of list) {
+          const label = `${c.origin} ↔ ${c.destination} (Base ${c.base_shared_fcfa} FCFA)`;
+          sel.add(new Option(label, c.id));
+          repSel.add(new Option(`${c.origin} ↔ ${c.destination}`, c.id));
+        }
+        if (!list.some((c) => c.id === Number(state.params.corridorId)) && list[0]) {
+          state.params.corridorId = list[0].id;
+        }
+        sel.value = state.params.corridorId;
+        repSel.value = state.params.corridorId;
+        el('report-title').textContent = `1-Tap Commuter Report (${state.city})`;
+      }
+
+      function syncSegButtons() {
+        const sync = (groupId, val, cls = 'active') => {
+          for (const btn of el(groupId).querySelectorAll('button')) {
+            btn.className = 'seg-btn' + (btn.dataset.val === val ? ' ' + cls : '');
+          }
+        };
+        sync('ride-group', state.params.rideType);
+        sync('time-group', state.params.timeOfDay);
+        sync('weather-group', state.params.weather, state.params.weather === 'rain' ? 'active-sky' : 'active');
+        sync('luggage-group', state.params.luggage);
+        el('quote-input').value = state.params.quotedPriceFcfa || '';
+      }
+
+      function renderEstimate() {
+        const est = state.estimate;
+        if (!est) return;
+        const { corridor, brackets, activeEvents, quoteEvaluation } = est;
+        el('route-subtitle').textContent = `${corridor.city} · ${corridor.origin} ↔ ${corridor.destination}`;
+        el('b-low').textContent = `${brackets.low_fcfa} FCFA`;
+        el('b-std').textContent = `${brackets.standard_low_fcfa}–${brackets.standard_high_fcfa} FCFA`;
+        el('b-mid').textContent = `Fair midpoint: ${brackets.standard_fcfa} FCFA`;
+        el('b-peak').textContent = `${brackets.peak_fcfa} FCFA`;
+
+        const eb = el('event-banner');
+        if (activeEvents && activeEvents.length > 0) {
+          eb.style.display = 'block';
+          eb.innerHTML = `<strong style="color:#fde68a">EVENT SURGE DETECTED · x${Number(activeEvents[0].surge_multiplier).toFixed(2)}</strong><br>${activeEvents[0].event_name}`;
+        } else {
+          eb.style.display = 'none';
+        }
+
+        const qg = el('quote-gauge');
+        if (quoteEvaluation) {
+          qg.style.display = 'block';
+          const cls = quoteEvaluation.status === 'fair' ? 'pill-emerald' : quoteEvaluation.status === 'overcharge' ? 'pill-rose' : 'pill-amber';
+          const barColor = quoteEvaluation.status === 'fair' ? '#34d399' : quoteEvaluation.status === 'overcharge' ? '#fb7185' : '#fbbf24';
+          const barW = quoteEvaluation.status === 'fair' ? '32%' : quoteEvaluation.status === 'overcharge' ? '95%' : '68%';
+          qg.className = `msg-box ${cls}`;
+          qg.innerHTML = `
+            <div class="row"><strong>${quoteEvaluation.label}</strong><strong>Quoted: ${quoteEvaluation.quotedFcfa} FCFA</strong></div>
+            <div style="margin-top:4px">${quoteEvaluation.summary}</div>
+            <div class="gauge-track"><div class="gauge-fill" style="width:${barW};background:${barColor}"></div></div>
+          `;
+        } else {
+          qg.style.display = 'none';
+        }
+
+        const sw = el('split-warning');
+        if (brackets.splitRouteComparison?.hasWarning) {
+          const sp = brackets.splitRouteComparison;
+          sw.style.display = 'block';
+          sw.innerHTML = `<strong style="color:#fde68a">Demi-Terrain (Split-Route) Warning:</strong> ${sp.note}<div style="margin-top:6px">Direct Shared: <b>${sp.directSharedFcfa} FCFA</b> · 2-Leg Split Est: <b style="color:#fde68a">${sp.splitEstimatedFcfa} FCFA</b> · Direct Drop: <b>${sp.directDropFcfa} FCFA</b></div>`;
+        } else {
+          sw.style.display = 'none';
+        }
+
+        el('factors-grid').innerHTML = brackets.factors.map((f) => `
+          <div class="bracket-box" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div><div style="font-size:12px;font-weight:700">${f.label}</div><div class="sub">${f.detail}</div></div>
+            <span class="pill pill-emerald">${f.impact}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderDashboard() {
+        el('city-stats-grid').innerHTML = state.bootstrap.cityStats.map((s) => `
+          <div class="bracket-box" style="padding:10px;${s.city === state.city ? 'border-color:rgba(52,211,153,0.55)' : ''}">
+            <div class="row"><strong style="font-size:12px">${s.city}</strong><span class="sub">${s.reportCount} rpts</span></div>
+            <div style="font-size:18px;font-weight:900;color:var(--emerald);margin-top:4px">${s.avgPaidFcfa || '—'} F</div>
+            <div class="sub">Base: ${s.avgBaselineFcfa} F</div>
+          </div>
+        `).join('');
+
+        const filtered = state.bootstrap.recentReports.filter((r) => r.city === state.city);
+        const rows = filtered.length ? filtered : state.bootstrap.recentReports.slice(0, 8);
+        el('reports-feed').innerHTML = rows.map((r) => {
+          const cls = r.verdict === 'Fair Price' ? 'pill-emerald' : r.verdict === 'Overcharge Alert' ? 'pill-rose' : 'pill-amber';
+          return `
+            <div class="feed-item">
+              <div><strong>${r.origin} ↔ ${r.destination}</strong><div class="sub">${r.city} · ${r.ride_type.replace('_', ' ')}</div></div>
+              <div class="row" style="gap:8px"><strong>${r.amount_paid_fcfa} F</strong><span class="pill ${cls}">${r.verdict}</span></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function runEstimate() {
+        if (!state.params.corridorId) return;
+        state.estimate = await apiFetch('/api/estimate', {
+          method: 'POST',
+          body: JSON.stringify(state.params)
+        });
+        renderEstimate();
+      }
+
+      function selectCity(city) {
+        state.city = city;
+        el('parsed-banner').style.display = 'none';
+        renderCityTabs();
+        populateCorridors();
+        renderDashboard();
+        runEstimate();
+      }
+
+      function updateStreetModal() {
+        const est = state.estimate;
+        if (!est) return;
+        el('street-route').textContent = `${est.corridor.city} · ${est.corridor.origin} ↔ ${est.corridor.destination}`;
+        el('street-range').textContent = `${est.brackets.standard_low_fcfa}–${est.brackets.standard_high_fcfa} FCFA`;
+        el('street-peak').textContent = `Target Fair: ${est.brackets.standard_fcfa} FCFA · Peak Ceiling: ${est.brackets.peak_fcfa} FCFA`;
+        el('street-line').textContent = `"${est.negotiationLines[state.streetLang] || est.negotiationLines.en}"`;
+      }
+
+      async function boot() {
+        getSessionToken();
+        try {
+          state.bootstrap = await apiFetch('/api/bootstrap');
+          localStorage.setItem(CACHE_KEY, JSON.stringify(state.bootstrap));
+        } catch {
+          const cached = localStorage.getItem(CACHE_KEY);
+          if (cached) state.bootstrap = JSON.parse(cached);
+        }
+        renderCityTabs();
+        populateCorridors();
+        syncSegButtons();
+        renderDashboard();
+        await runEstimate();
+      }
+
+      // Wire events
+      el('corridor-select').onchange = (e) => {
+        state.params.corridorId = Number(e.target.value);
+        runEstimate();
+      };
+      const bindGroup = (id, key) => {
+        el(id).onclick = (e) => {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          state.params[key] = btn.dataset.val;
+          syncSegButtons();
+          runEstimate();
+        };
+      };
+      bindGroup('ride-group', 'rideType');
+      bindGroup('time-group', 'timeOfDay');
+      bindGroup('weather-group', 'weather');
+      bindGroup('luggage-group', 'luggage');
+
+      let quoteTimer;
+      el('quote-input').oninput = (e) => {
+        state.params.quotedPriceFcfa = e.target.value === '' ? '' : Number(e.target.value);
+        clearTimeout(quoteTimer);
+        quoteTimer = setTimeout(runEstimate, 180);
+      };
+      el('clear-quote').onclick = () => {
+        state.params.quotedPriceFcfa = '';
+        el('quote-input').value = '';
+        runEstimate();
+      };
+
+      async function handleAsk(q) {
+        const res = await apiFetch('/api/parse-query', {
+          method: 'POST',
+          body: JSON.stringify({ query: q, preferredCity: state.city })
+        });
+        state.city = res.parsedParams.city;
+        state.params = {
+          corridorId: res.parsedParams.corridorId,
+          rideType: res.parsedParams.rideType,
+          timeOfDay: res.parsedParams.timeOfDay,
+          weather: res.parsedParams.weather,
+          luggage: res.parsedParams.luggage,
+          quotedPriceFcfa: res.parsedParams.quotedPriceFcfa ?? ''
+        };
+        state.estimate = res.estimate;
+        renderCityTabs();
+        populateCorridors();
+        syncSegButtons();
+        renderEstimate();
+        renderDashboard();
+        const pb = el('parsed-banner');
+        pb.style.display = 'block';
+        pb.textContent = `AI Parsed (${res.aiMode}): ${res.parsedParams.explanation}`;
+      }
+
+      el('ask-form').onsubmit = (e) => {
+        e.preventDefault();
+        const q = el('ask-input').value.trim();
+        if (q) handleAsk(q);
+      };
+      document.querySelectorAll('.sample-chip').forEach((chip) => {
+        chip.onclick = () => {
+          el('ask-input').value = chip.dataset.q;
+          handleAsk(chip.dataset.q);
+        };
+      });
+
+      el('open-street-btn').onclick = () => {
+        updateStreetModal();
+        el('street-modal').classList.add('open');
+      };
+      el('close-street-btn').onclick = () => el('street-modal').classList.remove('open');
+      el('lang-tabs').onclick = (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        state.streetLang = btn.dataset.lang;
+        for (const b of el('lang-tabs').querySelectorAll('button')) {
+          b.className = 'seg-btn' + (b.dataset.lang === state.streetLang ? ' active' : '');
+        }
+        updateStreetModal();
+      };
+
+      el('rep-luggage').onclick = () => {
+        state.repLuggage = !state.repLuggage;
+        el('rep-luggage').className = 'seg-btn' + (state.repLuggage ? ' active' : '');
+      };
+      el('rep-event').onclick = () => {
+        state.repEvent = !state.repEvent;
+        el('rep-event').className = 'seg-btn' + (state.repEvent ? ' active-amber' : '');
+      };
+      el('report-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const box = el('report-msg');
+        try {
+          const res = await apiFetch('/api/reports', {
+            method: 'POST',
+            body: JSON.stringify({
+              corridorId: Number(el('rep-corridor').value),
+              rideType: el('rep-ride').value,
+              amountPaidFcfa: Number(el('rep-amount').value),
+              hadLuggage: state.repLuggage,
+              eventFlagged: state.repEvent,
+              sessionToken: getSessionToken()
+            })
+          });
+          state.bootstrap.recentReports = res.recentReports;
+          state.bootstrap.cityStats = res.cityStats;
+          renderDashboard();
+          el('rep-amount').value = '';
+          box.style.display = 'block';
+          box.className = 'msg-box pill-emerald';
+          box.textContent = `Verified & saved (${res.verdict}). Bounds: ${res.bounds.minAllowed}–${res.bounds.maxAllowed} FCFA.`;
+        } catch (err) {
+          box.style.display = 'block';
+          box.className = 'msg-box pill-rose';
+          box.textContent = err.message;
+        }
+      };
+
+      async function sendPulse(pulseType) {
+        const msg = el('pulse-msg');
+        try {
+          const res = await apiFetch('/api/pulse', {
+            method: 'POST',
+            body: JSON.stringify({ city: state.city, pulseType, sessionToken: getSessionToken() })
+          });
+          state.bootstrap.fuelStatuses = res.fuelStatuses;
+          state.bootstrap.activeEvents = res.activeEvents;
+          state.bootstrap.cityStats = res.cityStats;
+          renderCityTabs();
+          renderDashboard();
+          await runEstimate();
+          msg.style.color = '#6ee7b7';
+          msg.textContent = res.message;
+        } catch (err) {
+          msg.style.color = '#fde68a';
+          msg.textContent = err.message;
+        }
+      }
+      el('pulse-fuel').onclick = () => sendPulse('fuel_queue');
+      el('pulse-event').onclick = () => sendPulse('event_traffic');
+
+      boot();
+    </script>
+  </body>
+</html>
